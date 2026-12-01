@@ -64,6 +64,16 @@ python3 skills/weekly-dashboard/scripts/weekly_dashboard.py generate \
 
 支持 CSV / XLSX / 回款台账 Markdown；读 Excel 需要 `openpyxl`，否则请先另存为 CSV UTF-8。字段别名、单位换算、统计口径见 `skills/weekly-dashboard/references/data-sources.md`。脚本只读源表，不改 Excel / 台账；没有目标或上周数据时显示「—」并在看板脚注说明。
 
+### 模拟效果预览
+
+以下截图由 `demo` 命令生成的虚构三表跑出，仅展示版式与指标结构，所有数据均为模拟值：
+
+![周报看板总览：本周数据快照、回款与发货趋势、团队构成、产品 TOP](docs/weekly-dashboard-overview.png)
+
+![重点客户发货墙](docs/weekly-dashboard-customers.png)
+
+![团队、产品、库存深度分析与下周行动建议](docs/weekly-dashboard-insights.png)
+
 ## 计算脚本
 
 `skills/backoffice-calc/scripts/backoffice_calc.py`，纯 Python 3 标准库，无需安装依赖。
