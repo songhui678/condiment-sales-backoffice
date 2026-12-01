@@ -8,8 +8,10 @@
 |---|---|---|---|
 | 回款台账（主） | `--ledger` | Markdown，按月一个段落，日常登记写这里 | 登记回款 / 查进度 |
 | 经销商表 | `--distributors` | Excel，字段：客户名称、联系人、电话、地址 | 查经销商 / 看地址 |
-| 回款源表 | `--payment-xlsx` | Excel，按月份一个 sheet；修改前须经用户同意 | 可选 |
+| 回款源表 | `--payment-xlsx` | Excel，按月份一个 sheet；修改前须经用户同意；也可作为周看板的回款输入 | 可选 / 周看板 |
 | 商品明细表 | `--products-xlsx` | Excel，产品表来源，可用 `product import` 导入 | 可选 |
+| 每日发货表 | `--shipment-xlsx` | Excel / CSV，周看板输入 | 生成周看板时 |
+| 库存表 | `--inventory-xlsx` | Excel / CSV，周看板输入 | 生成周看板时 |
 
 ```bash
 python3 scripts/backoffice_calc.py config                      # 查看，未配置会提示

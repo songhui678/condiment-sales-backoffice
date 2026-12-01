@@ -41,8 +41,10 @@ PRODUCTS_PATH = os.path.join(CONFIG_DIR, "products.json")
 CONFIG_KEYS = {
     "ledger": ("回款台账（Markdown）", "按月一个段落，日常登记回款写这里", False),
     "distributors": ("经销商表（Excel）", "字段：客户名称、联系人、电话、地址", False),
-    "payment_xlsx": ("回款源表（Excel）", "按月份一个 sheet，修改前须经用户同意", False),
+    "payment_xlsx": ("回款源表（Excel）", "按月份一个 sheet，修改前须经用户同意；也可作为周看板回款输入", False),
     "products_xlsx": ("商品明细表（Excel）", "产品表来源，可用 product import 导入", False),
+    "shipment_xlsx": ("每日发货表（Excel/CSV）", "周看板输入：日期、客户、负责人、产品、件数、金额等", False),
+    "inventory_xlsx": ("库存表（Excel/CSV）", "周看板输入：产品、库存数量、金额、安全库存等", False),
 }
 # CSV 导入列名映射（中英文表头均可）
 CSV_COLUMNS = {
@@ -604,6 +606,8 @@ def main():
     a_cfg.add_argument("--distributors", help="经销商表 Excel 路径")
     a_cfg.add_argument("--payment-xlsx", help="回款源表 Excel 路径")
     a_cfg.add_argument("--products-xlsx", help="商品明细表 Excel 路径")
+    a_cfg.add_argument("--shipment-xlsx", help="每日发货表路径（周看板输入）")
+    a_cfg.add_argument("--inventory-xlsx", help="库存表路径（周看板输入）")
     a_cfg.add_argument("--internal-customers", help="内部流转客户名，逗号分隔（不搭赠、无单价）")
     a_cfg.add_argument("--no-bonus", help='不搭赠规则，格式 "客户名=编码,编码;客户名2=*"')
 

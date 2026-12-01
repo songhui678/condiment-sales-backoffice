@@ -1,6 +1,6 @@
 # 调味品销售内勤（Condiment Sales Back Office）
 
-调味品 / 快消品经销商销售内勤专家：制作订单与发货单（自动算搭赠、金额、吨位）、登记每日回款、查询经销商与产品资料。
+调味品 / 快消品经销商销售内勤专家：制作订单与发货单（自动算搭赠、金额、吨位）、登记每日回款、查询经销商与产品资料，并用每日回款表、发货表、库存表生成可直接交周报的单页看板。
 
 **作者**：宋辉　**联系方式**：13718794630（使用问题、规则定制、企业内部版可联系作者）
 
@@ -15,6 +15,7 @@ Agent 型（单个 AI 专家）
 - **订单 / 发货单**：输入客户 + 编码:件数[:单价]，按规则算搭赠件数、合计件数、金额、吨位，输出公司订单样式；自动处理客户不搭赠、内部流转单等例外，对活动比例、超范围单价给出提示
 - **回款台账**：按负责人 / 团队登记每日回款（万元），重算实际回款、完成率、合计行，写入本机配置的回款台账（Markdown）
 - **资料查询与维护**：经销商联系人 / 电话 / 地址、产品编码 / 规格 / 单价 / 毛重、各团队回款进度；产品表增删改、CSV 导入
+- **周报看板**：每日回款表 + 每日发货表 + 库存表 → 一周 KPI、趋势图、亮点预警、客户墙、深度分析、行动建议与数据脚注，输出自包含 HTML
 
 ## 首次使用
 
@@ -30,6 +31,11 @@ python3 skills/backoffice-calc/scripts/backoffice_calc.py config --company XX食
 python3 skills/backoffice-calc/scripts/backoffice_calc.py product add --code A001 --name 红腐乳 --spec 10kg --unit 桶 --weight 10.4 --ratio 10 --price-min 85
 python3 skills/backoffice-calc/scripts/backoffice_calc.py product import --csv 商品明细.csv
 python3 skills/backoffice-calc/scripts/backoffice_calc.py config --ledger /你的路径/回款明细.md --distributors /你的路径/经销商.xlsx
+# 周看板三张表路径（设置一次即可）
+python3 skills/backoffice-calc/scripts/backoffice_calc.py config \
+  --payment-xlsx /你的路径/每日回款表.xlsx \
+  --shipment-xlsx /你的路径/每日发货表.xlsx \
+  --inventory-xlsx /你的路径/库存表.xlsx
 ```
 
 ## 使用示例
@@ -37,6 +43,26 @@ python3 skills/backoffice-calc/scripts/backoffice_calc.py config --ledger /你�
 - 帮XX商贸做单：红腐乳10kg 150件、黄豆酱油1.75L 100件
 - 张三今天回款2万，记到回款台账
 - 查一下李四的联系方式和他团队本月回款完成率
+- 用每日回款表、发货表、库存表生成本周销售周报看板
+
+## 周报看板
+
+```bash
+# 先看表头是否识别正确
+python3 skills/weekly-dashboard/scripts/weekly_dashboard.py check \
+  --payment 回款表.xlsx --shipment 发货表.xlsx --inventory 库存表.xlsx
+
+# 生成看板（默认取最新日期所在周，周一至周日）
+python3 skills/weekly-dashboard/scripts/weekly_dashboard.py generate \
+  --payment 回款表.xlsx --shipment 发货表.xlsx --inventory 库存表.xlsx \
+  --company "XX食品有限公司" \
+  --output ./XX食品有限公司2026年第48周销售周报.html
+
+# 指定周次：--week 2026-W48；指定区间：--start 2026-11-23 --end 2026-11-29
+# 没有真实表时试跑：先 demo 生成模拟三表，再 generate（文件名会带「模拟演示」）
+```
+
+支持 CSV / XLSX / 回款台账 Markdown；读 Excel 需要 `openpyxl`，否则请先另存为 CSV UTF-8。字段别名、单位换算、统计口径见 `skills/weekly-dashboard/references/data-sources.md`。脚本只读源表，不改 Excel / 台账；没有目标或上周数据时显示「—」并在看板脚注说明。
 
 ## 计算脚本
 
@@ -47,6 +73,7 @@ python3 skills/backoffice-calc/scripts/backoffice_calc.py config
 python3 skills/backoffice-calc/scripts/backoffice_calc.py product list
 python3 skills/backoffice-calc/scripts/backoffice_calc.py order --customer XX商贸 --owner 张三 --items "A001:150:85,B002:100"
 python3 skills/backoffice-calc/scripts/backoffice_calc.py payment --input pay.json
+python3 skills/weekly-dashboard/scripts/weekly_dashboard.py generate --payment 回款表.csv --shipment 发货表.csv --inventory 库存表.csv --output 周看板.html
 ```
 
 ## 隐私说明

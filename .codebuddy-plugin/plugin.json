@@ -1,13 +1,13 @@
 {
   "name": "condiment-sales-backoffice",
-  "version": "1.0.0",
-  "description": "Back-office assistant for condiment and FMCG distributors: orders and delivery notes with automatic bonus, amount and tonnage calculation, daily payment tracking by team, and distributor/product lookup. Company profile and product list are user-configured on first use.",
+  "version": "1.1.0",
+  "description": "Back-office assistant for condiment and FMCG distributors: orders and delivery notes with automatic bonus, amount and tonnage calculation, daily payment tracking by team, distributor/product lookup, and weekly sales dashboard generation from payment, shipment and inventory tables. Company profile and product list are user-configured on first use.",
   "author": {
     "name": "宋辉",
     "email": ""
   },
   "agents": ["./agents/condiment-sales-backoffice.md"],
-  "skills": ["./skills/backoffice-calc"],
+  "skills": ["./skills/backoffice-calc", "./skills/weekly-dashboard"],
 
   "expertType": "agent",
   "agentName": "condiment-sales-backoffice",
@@ -21,8 +21,8 @@
     "zh": "销售内勤"
   },
   "displayDescription": {
-    "en": "Makes orders and delivery notes for condiment and FMCG distributors with automatic bonus, amount and tonnage calculation, tracks daily payments by sales team, and looks up distributor data. Company profile and product list are user-configured.",
-    "zh": "为调味品销售内勤做订单发货单，自动算搭赠吨位金额，登记每日回款与团队完成率，产品和公司信息自行配置。"
+    "en": "Makes orders and delivery notes for condiment and FMCG distributors with automatic bonus, amount and tonnage calculation, tracks daily payments by sales team, looks up distributor data, and turns daily payment, shipment and inventory tables into a one-page weekly report dashboard. Company profile and product list are user-configured.",
+    "zh": "做订单发货单、算搭赠吨位金额、登记每日回款，并用三张日常表生成可直接交周报的看板。"
   },
   "avatar": "avatars/expert.png",
   "categoryId": "07-SalesCommerce",
@@ -33,12 +33,12 @@
   "plugin": "condiment-sales-backoffice",
   "tags": [
     { "en": "Order & Delivery Notes", "zh": "订单发货单制作" },
-    { "en": "Bonus & Tonnage Calc", "zh": "搭赠吨位核算" },
-    { "en": "Payment Tracking", "zh": "回款台账登记" }
+    { "en": "Payment Tracking", "zh": "回款台账登记" },
+    { "en": "Weekly Sales Dashboard", "zh": "周报看板生成" }
   ],
   "quickPrompts": [
     { "en": "Make an order for XX Trading: 150 x red fermented tofu 10kg, 100 x soy sauce 1.75L", "zh": "帮XX商贸做单：红腐乳10kg 150件、黄豆酱油1.75L 100件" },
     { "en": "Zhang San collected 20,000 yuan today, record it in the payment ledger", "zh": "张三今天回款2万，记到回款台账" },
-    { "en": "Show Li Si's contact info and his team's payment completion rate this month", "zh": "查一下李四的联系方式和他团队本月回款完成率" }
+    { "en": "Generate this week's sales dashboard from the daily payment, shipment and inventory tables", "zh": "用每日回款表、发货表、库存表生成本周销售周报看板" }
   ]
 }

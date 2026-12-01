@@ -24,8 +24,10 @@ python3 scripts/backoffice_calc.py config --company XX食品有限公司 \
 | `--company` | 公司抬头，订单标题显示「XX公司订单」 | 做单前 |
 | `--ledger` | 回款台账 Markdown 路径（按月一个段落） | 登记回款 / 查进度 |
 | `--distributors` | 经销商表 Excel 路径（客户名称、联系人、电话、地址） | 查经销商 / 看客户地址 |
-| `--payment-xlsx` | 回款源表 Excel 路径，修改前须经用户同意 | 可选 |
+| `--payment-xlsx` | 回款源表 Excel 路径，修改前须经用户同意；也可作为周看板的回款输入 | 可选 |
 | `--products-xlsx` | 商品明细表 Excel 路径 | 可选 |
+| `--shipment-xlsx` | 每日发货表路径（周看板输入） | 生成周看板时 |
+| `--inventory-xlsx` | 库存表路径（周看板输入） | 生成周看板时 |
 | `--internal-customers` | 内部流转客户名，逗号分隔：这些客户的单据不搭赠、无单价、不算金额 | 有内部仓 / 内部流转时 |
 | `--no-bonus` | 不搭赠规则：`"客户名=编码,编码;客户名2=*"`（`*` 表示该客户全部产品不搭赠） | 有客户不参与搭赠时 |
 

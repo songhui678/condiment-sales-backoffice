@@ -11,6 +11,7 @@
 | 3 | 例外规则 | 「有没有不参与搭赠的客户或产品？有没有内部仓 / 内部流转的单子？」 | `config --no-bonus "客户=编码,编码"` / `--internal-customers "内部仓"` |
 | 4 | 回款台账 | 「回款台账（Markdown）放在哪？还没有的话要不要按模板新建一个？」 | `config --ledger /路径/回款明细.md` |
 | 5 | 经销商表 | 「经销商表（Excel）放在哪？」 | `config --distributors /路径/经销商.xlsx` |
+| 6 | 周看板三表（按需） | 用户要周报时才问：「每日回款表、每日发货表、库存表分别在哪？」 | `config --payment-xlsx … --shipment-xlsx … --inventory-xlsx …` |
 
 ## 二、怎么问
 
